@@ -1,0 +1,52 @@
+﻿@using System.Globalization
+@using br.com.conexao_solidariaa.SPA.ViewModels
+
+<MudCard Class="@(Class ?? string.Empty)">
+    <MudCardHeader>
+        <CardHeaderContent>
+            <MudText Typo="Typo.h6">@Campanha.Titulo</MudText>
+            <MudText Typo="Typo.caption">
+                Encerra em @Campanha.dataFim.ToString("dd/MM/yyyy")
+            </MudText>
+        </CardHeaderContent>
+        <CardHeaderActions>
+            <MudIconButton Icon="@Icons.Material.Filled.Settings" Color="Color.Default" />
+        </CardHeaderActions>
+    </MudCardHeader>
+
+    <MudCardContent>
+        <MudText Typo="Typo.body2" Class="mb-4">@Campanha.Descricao</MudText>
+
+        <div class="d-flex justify-space-between align-center mb-1">
+            <MudText Typo="Typo.body2">
+                <strong>@FormatarMoeda(Campanha.arrecadado)</strong> arrecadados
+            </MudText>
+            <MudText Typo="Typo.caption">
+                Meta: @FormatarMoeda(Campanha.metaFinanceira)
+            </MudText>
+        </div>
+
+        <MudProgressLinear Color="Color.Success"
+                           Rounded="true"
+                           Size="Size.Large"
+                           Min="0"
+                           Max="@((double)Campanha.metaFinanceira)"
+                           Value="@((double)Campanha.arrecadado)" />
+    </MudCardContent>
+
+    <MudCardActions>
+        <MudButton Variant="Variant.Text" Color="Color.Primary">Doar</MudButton>
+    </MudCardActions>
+</MudCard>
+
+@code {
+    private static readonly CultureInfo CulturaPtBr = CultureInfo.GetCultureInfo("pt-BR");
+
+    [Parameter, EditorRequired]
+    public CampanhaViewModel Campanha { get; set; } = default!;
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    private static string FormatarMoeda(decimal valor) => valor.ToString("C2", CulturaPtBr);
+}
