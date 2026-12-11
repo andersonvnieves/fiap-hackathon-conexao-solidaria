@@ -1,0 +1,16 @@
+﻿@using br.com.conexao_solidaria.SPA.Components.Shared
+@inherits LayoutComponentBase
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout>
+    <PageHeader />
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.False" Style="max-width: 1200px;" Class="d-flex align-center px-4">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>

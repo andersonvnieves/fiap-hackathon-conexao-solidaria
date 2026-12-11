@@ -1,0 +1,6 @@
+@br.conexao_solidaria.CompanhaService.WebAPI_HostAddress = http://localhost:5197
+
+GET {{br.conexao_solidaria.CompanhaService.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

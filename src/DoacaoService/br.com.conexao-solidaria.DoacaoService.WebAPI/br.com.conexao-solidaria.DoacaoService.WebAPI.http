@@ -1,0 +1,6 @@
+@br.com.conexao_solidaria.DoacaoService.WebAPI_HostAddress = http://localhost:5263
+
+GET {{br.com.conexao_solidaria.DoacaoService.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
