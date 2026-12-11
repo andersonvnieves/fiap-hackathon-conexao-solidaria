@@ -1,0 +1,32 @@
+﻿<div class="d-none d-sm-flex" style="width: @Width;">
+    <MudTextField T="string"
+                  Value="@Value"
+                  ValueChanged="@OnValueChanged"
+                  Placeholder="@Placeholder"
+                  Variant="Variant.Outlined"
+                  Margin="Margin.Dense"
+                  Immediate="true"
+                  Clearable="true"
+                  Adornment="Adornment.End"
+                  AdornmentIcon="@Icons.Material.Filled.Search" />
+</div>
+
+@code {
+    [Parameter]
+    public string Value { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> ValueChanged { get; set; }
+
+    [Parameter]
+    public string Placeholder { get; set; } = "Pesquisar...";
+
+    [Parameter]
+    public string Width { get; set; } = "320px";
+
+    private async Task OnValueChanged(string novoValor)
+    {
+        Value = novoValor;
+        await ValueChanged.InvokeAsync(novoValor);
+    }
+}

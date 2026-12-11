@@ -1,0 +1,46 @@
+﻿@using br.com.conexao_solidariaa.SPA.ViewModels
+
+<MudTable T="CampanhaViewModel" Items="@Campanhas" Hover="true" Breakpoint="Breakpoint.Sm">
+    <HeaderContent>
+        <MudTh>Título</MudTh>
+        <MudTh>Período (Início - Fim)</MudTh>
+        <MudTh>Meta Financeira</MudTh>
+        <MudTh>Valor Arrecadado</MudTh>
+        <MudTh>Status</MudTh>
+        <MudTh>Ações</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Título">@context.Titulo</MudTd>
+        <MudTd DataLabel="Período">
+            @context.DataInicio.ToString("dd/MM/yyyy") - @context.DataFim.ToString("dd/MM/yyyy")
+        </MudTd>
+        <MudTd DataLabel="Meta Financeira">@context.MetaFinanceira.ToString("C2")</MudTd>
+        <MudTd DataLabel="Valor Arrecadado">@context.Arrecadado.ToString("C2")</MudTd>
+        <MudTd DataLabel="Status">
+            <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Status)">
+                @context.Status
+            </MudChip>
+        </MudTd>
+        <MudTd DataLabel="Ações">
+            <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                           Size="Size.Small"
+                           Href="@($"/campanhas/editar/{context.Id}")"
+                           aria-label="Editar campanha" />
+        </MudTd>
+    </RowTemplate>
+    <NoRecordsContent>
+        <MudText>Nenhuma campanha encontrada.</MudText>
+    </NoRecordsContent>
+</MudTable>
+
+@code {
+    [Parameter, EditorRequired]
+    public IEnumerable<CampanhaViewModel> Campanhas { get; set; } = Enumerable.Empty<CampanhaViewModel>();
+
+    private Color GetStatusColor(string status) => status switch
+    {
+        "Concluída" => Color.Success,
+        "Ativa" => Color.Info,
+        "Cancelada" => Color.Error
+    };
+}

@@ -6,7 +6,7 @@
         <CardHeaderContent>
             <MudText Typo="Typo.h6">@Campanha.Titulo</MudText>
             <MudText Typo="Typo.caption">
-                Encerra em @Campanha.dataFim.ToString("dd/MM/yyyy")
+                Encerra em @Campanha.DataFim.ToString("dd/MM/yyyy")
             </MudText>
         </CardHeaderContent>
         <CardHeaderActions>
@@ -19,10 +19,10 @@
 
         <div class="d-flex justify-space-between align-center mb-1">
             <MudText Typo="Typo.body2">
-                <strong>@FormatarMoeda(Campanha.arrecadado)</strong> arrecadados
+                <strong>@FormatarMoeda(Campanha.Arrecadado)</strong> arrecadados
             </MudText>
             <MudText Typo="Typo.caption">
-                Meta: @FormatarMoeda(Campanha.metaFinanceira)
+                Meta: @FormatarMoeda(Campanha.MetaFinanceira)
             </MudText>
         </div>
 
@@ -30,12 +30,15 @@
                            Rounded="true"
                            Size="Size.Large"
                            Min="0"
-                           Max="@((double)Campanha.metaFinanceira)"
-                           Value="@((double)Campanha.arrecadado)" />
+                           Max="@((double)Campanha.MetaFinanceira)"
+                           Value="@((double)Campanha.Arrecadado)" />
     </MudCardContent>
 
     <MudCardActions>
-        <MudButton Variant="Variant.Text" Color="Color.Primary">Doar</MudButton>
+        @if (OnDoarClick.HasDelegate)
+        {
+            <MudButton Variant="Variant.Text" Color="Color.Primary" @onclick="OnDoarClick">Doar</MudButton>
+        }
     </MudCardActions>
 </MudCard>
 
@@ -47,6 +50,9 @@
 
     [Parameter]
     public string? Class { get; set; }
+
+    [Parameter]
+    public EventCallback OnDoarClick { get; set; }
 
     private static string FormatarMoeda(decimal valor) => valor.ToString("C2", CulturaPtBr);
 }

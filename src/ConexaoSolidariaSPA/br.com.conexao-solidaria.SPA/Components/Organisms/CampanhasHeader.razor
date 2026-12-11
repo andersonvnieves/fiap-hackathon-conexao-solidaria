@@ -1,0 +1,33 @@
+﻿<div class="d-flex justify-space-between align-center mud-width-full mb-6">
+    <MudText Typo="Typo.h3">@_titulo</MudText>
+
+    <div class="d-none d-sm-flex" style="width: 320px;">
+        <MudTextField T="string"
+                      Value="@SearchText"
+                      ValueChanged="@OnSearchChanged"
+                      Placeholder="@_placeholder"
+                      Variant="Variant.Outlined"
+                      Margin="Margin.Dense"
+                      Immediate="true"
+                      Clearable="true"
+                      Adornment="Adornment.End"
+                      AdornmentIcon="@Icons.Material.Filled.Search" />
+    </div>
+</div>
+
+@code {
+    private string _titulo = "Campanhas";
+    private string _placeholder = "Pesquisar campanhas...";
+
+    [Parameter]
+    public string SearchText { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> SearchTextChanged { get; set; }
+
+    private async Task OnSearchChanged(string novoTexto)
+    {
+        SearchText = novoTexto;
+        await SearchTextChanged.InvokeAsync(novoTexto);
+    }
+}

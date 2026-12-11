@@ -13,8 +13,4 @@
     <PackageReference Include="MudBlazor" Version="9.15.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Components\Navigation\" />
-  </ItemGroup>
-
 </Project>

@@ -1,0 +1,32 @@
+﻿@using br.com.conexao_solidariaa.SPA.ViewModels
+
+<MudGrid Spacing="4">
+    @if (!Campanhas.Any())
+    {
+        <MudItem xs="12">
+            <MudText Typo="Typo.subtitle2">@MensagemVazia</MudText>
+        </MudItem>
+    }
+    else
+    {
+        @foreach (var campanha in Campanhas)
+        {
+            <MudItem xs="12" sm="6" md="4" Class="d-flex">
+                <CampanhaCard Campanha="campanha"
+                              Class="mud-width-full"
+                              OnDoarClick="@(() => OnDoarClick.InvokeAsync(campanha))" />
+            </MudItem>
+        }
+    }
+</MudGrid>
+
+@code {
+    [Parameter, EditorRequired]
+    public IEnumerable<CampanhaViewModel> Campanhas { get; set; } = Enumerable.Empty<CampanhaViewModel>();
+
+    [Parameter]
+    public string MensagemVazia { get; set; } = "Nenhuma campanha encontrada.";
+
+    [Parameter]
+    public EventCallback<CampanhaViewModel> OnDoarClick { get; set; }
+}

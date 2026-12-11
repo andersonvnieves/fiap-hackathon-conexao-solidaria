@@ -1,0 +1,23 @@
+﻿@page "/gerenciar-campanhas"
+@using br.com.conexao_solidaria.SPA.Components.Molecules
+@using br.com.conexao_solidaria.SPA.Components.Organisms
+@using br.com.conexao_solidariaa.SPA.ViewModels
+
+<MudContainer Fixed="true" Class="mt-4">
+    <PageHeader Titulo="Gerenciar Campanhas">
+        
+    </PageHeader>
+
+    <GerenciarCampanhasList Campanhas="_campanhas" />
+</MudContainer>
+
+
+
+@code {
+    private List<CampanhaViewModel> _campanhas = new()
+    {
+        new CampanhaViewModel(Guid.NewGuid(), "Casa 1", "Ajuda a Casa 1", DateOnly.FromDateTime(DateTime.Now.AddDays(-10)), DateOnly.FromDateTime(DateTime.Now.AddDays(20)), 10000, 400, "Ativa"),
+        new CampanhaViewModel(Guid.NewGuid(), "Tamanduás Bandeira", "Bora treinar!", DateOnly.FromDateTime(DateTime.Now.AddDays(-10)), DateOnly.FromDateTime(DateTime.Now.AddDays(20)), 2500, 178, "Ativa"),
+        new CampanhaViewModel(Guid.NewGuid(), "Corrida das Blogueiras", "Vaquinha pra ajudar a pagar o programa.", DateOnly.FromDateTime(DateTime.Now.AddDays(-10)), DateOnly.FromDateTime(DateTime.Now.AddDays(20)), 2000000, 500000, "Ativa")
+    };
+}

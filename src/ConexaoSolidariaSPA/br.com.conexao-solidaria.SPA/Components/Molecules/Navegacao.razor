@@ -1,0 +1,32 @@
+﻿
+<MudHidden Breakpoint="Breakpoint.SmAndDown">
+    <div class="d-flex align-center gap-4">
+        @foreach (var item in _itens)
+        {
+            <MudButton Href="@item.Href" Variant="Variant.Text" Color="Color.Inherit">
+                @item.Titulo
+            </MudButton>
+        }
+    </div>
+</MudHidden>
+
+<MudHidden Breakpoint="Breakpoint.MdAndUp">
+    <MudMenu Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.End">
+        @foreach (var item in _itens)
+        {
+            <MudMenuItem Href="@item.Href">@item.Titulo</MudMenuItem>
+        }
+    </MudMenu>
+</MudHidden>
+
+@code {
+    private record NavItem(string Titulo, string Href);
+
+    private readonly List<NavItem> _itens =
+    [
+        new("Campanhas", "/campanhas"),
+        new("Gerenciar Campanhas", "/gerenciar-campanhas"),
+        new("Entrar", "/sign-in"),
+        new("Registrar-se", "/sign-up")
+    ];
+}

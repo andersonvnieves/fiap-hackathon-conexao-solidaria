@@ -1,0 +1,18 @@
+﻿<div class="d-flex justify-space-between align-center mud-width-full mb-6 flex-wrap gap-3">
+    <MudText Typo="Typo.h3">@Titulo</MudText>
+
+    @if (ChildContent is not null)
+    {
+        <div class="d-flex align-center gap-3 flex-wrap">
+            @ChildContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Titulo { get; set; } = string.Empty;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

@@ -3,8 +3,9 @@
     public record CampanhaViewModel(Guid Id, 
         string Titulo, 
         string Descricao, 
-        DateOnly dataInicio, 
-        DateOnly dataFim, 
-        decimal metaFinanceira, 
-        decimal arrecadado);
+        DateOnly DataInicio, 
+        DateOnly DataFim, 
+        decimal MetaFinanceira, 
+        decimal Arrecadado,
+        string Status);
 }

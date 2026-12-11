@@ -1,0 +1,66 @@
+﻿@page "/campanhas"
+@using br.com.conexao_solidaria.SPA.Components.Atoms
+@using br.com.conexao_solidaria.SPA.Components.Molecules
+@using br.com.conexao_solidaria.SPA.Components.Organisms
+@using br.com.conexao_solidariaa.SPA.ViewModels
+
+@inject IDialogService DialogService
+
+<MudContainer Fixed="true" Class="mt-4">
+    <PageHeader Titulo="Campanhas">
+        <CampoDeBusca @bind-Value="_searchText" Placeholder="Pesquisar campanhas..." />
+    </PageHeader>
+
+    <CampanhasGrid Campanhas="CampanhasFiltradas"
+                   MensagemVazia="@ObterMensagemVazia()"
+                   OnDoarClick="OpenDoarDialogAsync" />
+</MudContainer>
+
+@code {
+    private string _searchText = string.Empty;
+
+    private List<CampanhaViewModel> _campanhas = new()
+    {
+        new CampanhaViewModel(Guid.NewGuid(), "Casa 1", "Ajuda a Casa 1", DateOnly.FromDateTime(DateTime.Now.AddDays(-10)), DateOnly.FromDateTime(DateTime.Now.AddDays(20)), 10000, 400, "Ativa"),
+        new CampanhaViewModel(Guid.NewGuid(), "Tamanduás Bandeira", "Bora treinar!", DateOnly.FromDateTime(DateTime.Now.AddDays(-10)), DateOnly.FromDateTime(DateTime.Now.AddDays(20)), 2500, 178, "Ativa"),
+        new CampanhaViewModel(Guid.NewGuid(), "Corrida das Blogueiras", "Vaquinha pra ajudar a pagar o programa.", DateOnly.FromDateTime(DateTime.Now.AddDays(-10)), DateOnly.FromDateTime(DateTime.Now.AddDays(20)), 2000000, 500000, "Ativa")
+    };
+
+    private IEnumerable<CampanhaViewModel> CampanhasFiltradas =>
+        string.IsNullOrWhiteSpace(_searchText)
+            ? _campanhas
+            : _campanhas.Where(c => c.Titulo.Contains(_searchText, StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        // _campanhas = await CampanhaService.ObterAtivasAsync();
+    }
+
+    private string ObterMensagemVazia() =>
+        !_campanhas.Any()
+            ? "Nenhuma campanha ativa no momento."
+            : $"Nenhuma campanha encontrada para \"{_searchText}\".";
+
+    private async Task OpenDoarDialogAsync(CampanhaViewModel campanha)
+    {
+        var parameters = new DialogParameters<DoarDialog>
+        {
+            { x => x.Campanha, campanha }
+        };
+
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = true,
+            MaxWidth = MaxWidth.Small,
+            FullWidth = true
+        };
+
+        var dialog = await DialogService.ShowAsync<DoarDialog>("Fazer Doação", parameters, options);
+        var result = await dialog.Result;
+
+        if (result is not null && !result.Canceled && result.Data is decimal valorDoado)
+        {
+            // Lógica após confirmar a doação
+        }
+    }
+}
