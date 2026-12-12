@@ -1,9 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="../br.com.conexao-solidaria.UserService.Domain/br.com.conexao-solidaria.UserService.Domain.csproj" />
-    <Project Path="br.com.conexao-solidaria.UsuarioService.WebAPI.csproj" />
-  </Folder>
-  <Folder Name="/test/">
-    <Project Path="../br.com.conexao-solidaria.UsuarioService.Domain.UnitTests/br.com.conexao-solidaria.UsuarioService.Domain.UnitTests.csproj" Id="591a59a3-4798-4fb1-954b-176f37ca5664" />
-  </Folder>
-</Solution>

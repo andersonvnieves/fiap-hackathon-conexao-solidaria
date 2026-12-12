@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\br.com.conexao-solidaria.UserService.Domain\br.com.conexao-solidaria.UserService.Domain.csproj" />
+    <ProjectReference Include="..\br.com.conexao-solidaria.UsuarioService.Domain\br.com.conexao-solidaria.UsuarioService.Domain.csproj" />
   </ItemGroup>
 
 </Project>

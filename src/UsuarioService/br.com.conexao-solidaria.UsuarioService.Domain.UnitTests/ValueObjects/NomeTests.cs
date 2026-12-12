@@ -1,4 +1,4 @@
-using br.com.conexao_solidaria.UserService.Domain.ValueObjects;
+using br.com.conexao_solidaria.UsuarioService.Domain.ValueObjects;
 
 namespace br.com.conexao_solidaria.UsuarioService.Domain.UnitTests.ValueObjects
 {

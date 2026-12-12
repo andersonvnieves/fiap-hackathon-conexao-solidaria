@@ -1,6 +1,6 @@
-using br.com.conexao_solidaria.UserService.Domain.Aggregates;
-using br.com.conexao_solidaria.UserService.Domain.Enums;
-using br.com.conexao_solidaria.UserService.Domain.ValueObjects;
+using br.com.conexao_solidaria.UsuarioService.Domain.Aggregates;
+using br.com.conexao_solidaria.UsuarioService.Domain.Enums;
+using br.com.conexao_solidaria.UsuarioService.Domain.ValueObjects;
 
 namespace br.com.conexao_solidaria.UsuarioService.Domain.UnitTests.Aggregates
 {
@@ -17,7 +17,7 @@ namespace br.com.conexao_solidaria.UsuarioService.Domain.UnitTests.Aggregates
             var status = StatusContaUsuario.Ativo;
             var identityId = "auth0|usuario-123";
             var dataCriacao = new DateTime(2026, 12, 9, 10, 30, 0, DateTimeKind.Utc);
-            var role = UsuarioRole.UsuarioComum;
+            var role = PerfilContaUsuario.Doador;
 
             // Act
             var resultado = Usuario.Criar(
@@ -41,17 +41,17 @@ namespace br.com.conexao_solidaria.UsuarioService.Domain.UnitTests.Aggregates
             Assert.Equal(status, resultado.Valor.StatusContaUsuario);
             Assert.Equal(identityId, resultado.Valor.IdentityId);
             Assert.Equal(dataCriacao, resultado.Valor.DataCriacao);
-            Assert.Equal(role, resultado.Valor.UsuarioRole);
+            Assert.Equal(role, resultado.Valor.PerfilContaUsuario);
         }
 
         [Theory]
-        [InlineData(StatusContaUsuario.Ativo, UsuarioRole.Administrador)]
-        [InlineData(StatusContaUsuario.Ativo, UsuarioRole.UsuarioComum)]
-        [InlineData(StatusContaUsuario.Inativo, UsuarioRole.Administrador)]
-        [InlineData(StatusContaUsuario.Inativo, UsuarioRole.UsuarioComum)]
+        [InlineData(StatusContaUsuario.Ativo, PerfilContaUsuario.Gestor)]
+        [InlineData(StatusContaUsuario.Ativo, PerfilContaUsuario.Doador)]
+        [InlineData(StatusContaUsuario.Inativo, PerfilContaUsuario.Gestor)]
+        [InlineData(StatusContaUsuario.Inativo, PerfilContaUsuario.Doador)]
         public void Criar_ComDiferentesStatusERoles_DevePreservarValoresInformados(
             StatusContaUsuario statusEsperado,
-            UsuarioRole roleEsperada)
+            PerfilContaUsuario roleEsperada)
         {
             // Arrange
             var id = Guid.NewGuid();
@@ -76,7 +76,7 @@ namespace br.com.conexao_solidaria.UsuarioService.Domain.UnitTests.Aggregates
             Assert.True(resultado.EhSucesso);
             Assert.NotNull(resultado.Valor);
             Assert.Equal(statusEsperado, resultado.Valor.StatusContaUsuario);
-            Assert.Equal(roleEsperada, resultado.Valor.UsuarioRole);
+            Assert.Equal(roleEsperada, resultado.Valor.PerfilContaUsuario);
         }
     }
 }
