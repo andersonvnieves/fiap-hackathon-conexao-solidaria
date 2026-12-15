@@ -1,0 +1,93 @@
+_format_version: "3.0"
+certificates:
+  - id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+    cert: |
+      -----BEGIN CERTIFICATE-----
+      MIIDBDCCAeygAwIBAgIUSXGUXIZ0y340JNIfilr7DuGnWcUwDQYJKoZIhvcNAQEL
+      BQAwIjEgMB4GA1UEAwwXY29uZXhhby1zb2xpZGFyaWEubG9jYWwwHhcNMjYxMjE1
+      MjMwODA3WhcNMjcxMjE1MjMwODA3WjAiMSAwHgYDVQQDDBdjb25leGFvLXNvbGlk
+      YXJpYS5sb2NhbDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAM46y1ZU
+      HQZWV42EKPDaJQ5H3MynVViV/VQW21wo4cUv/7MKR5So008MJIAwphGVjtDcubk4
+      +NaW4tWCCxfdNaOtBUcgwGsAhXPPgv91UqmWfdWT9QWZgjUtjey72R0ZO0KKS2m6
+      hV+SYo3z2r1pm6c4UV+9GI4pqxePjksiRqy2DyMfeWcxp2HLPqKmpkHcBUEvLJaS
+      wL2+rT4FTetOAMn8W4o3KW7BzwqbXgJ6wqYwlHnId8ZWVBRRJ6r0cDz+X/RuEqKv
+      h+u5FWTiTcfuTc2Y1hL17Z764fDaFt3BMJYzu6qMM7qfcs/2GevWQpfk+7rVQI+c
+      Ka+Wr0R5J5VJxI0CAwEAAaMyMDAwHQYDVR0OBBYEFH0HXZN/+VhfCJFtuYa5sg+X
+      xgmiMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAK2qRgxE47mL
+      whaeEDpuLqatgOFKQffFLxIU5oRU0dPqr+ct8Xydiwooq3EyNbCUsUv4E6xWHZZo
+      hF1cprn/P7Wm5VeXWC8kwtKBnbs427qjVkAFT3ZD+smkAjUXych+BTfbsBBTZ5Zw
+      fRQp703xUBzkpQS0GdWgJXUAvG6hS2HMvx3GMWO+h4ExrQrqMns6jsejWQKkCgaz
+      lYQOXkeWQ/lUILOkczNkPt5SGa26f02tw8jzGe2aZR60viZOw3UfIyMRXhzvmNy5
+      wGZ5KlVgwoY3FEETPzlZFgej6So22Et8htlAsCX8R04V+tZhfiLOwqDq8eT/n2hM
+      gK71L6c0yW4=
+      -----END CERTIFICATE-----
+    key: |
+      -----BEGIN PRIVATE KEY-----
+      MIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDOOstWVB0GVleN
+      hCjw2iUOR9zMp1VYlf1UFttcKOHFL/+zCkeUqNNPDCSAMKYRlY7Q3Lm5OPjWluLV
+      ggsX3TWjrQVHIMBrAIVzz4L/dVKpln3Vk/UFmYI1LY3su9kdGTtCiktpuoVfkmKN
+      89q9aZunOFFfvRiOKasXj45LIkastg8jH3lnMadhyz6ipqZB3AVBLyyWksC9vq0+
+      BU3rTgDJ/FuKNyluwc8Km14CesKmMJR5yHfGVlQUUSeq9HA8/l/0bhKir4fruRVk
+      4k3H7k3NmNYS9e2e+uHw2hbdwTCWM7uqjDO6n3LP9hnr1kKX5Pu61UCPnCmvlq9E
+      eSeVScSNAgMBAAECggEATKKBhCN+o6e7Ij3tvs65fWyL6sr1xpT6DeDug/k3KID1
+      KnGT9vSjjVjMSYyKcbdbWlbjdyZqJcftI/0OpUARGjEF6JANoNWRQd9nZQmSfa2M
+      Ni0knH+WaK90cXe+rvb80/WzH2dt/31UvT5UVxWi/0lIx+RrdwyZ5Qf2Dwp+K9hS
+      0jEW/9qv2y1EX0RLbgLdRl1Vi32BupHG5m7Kkzj2KcH5AW6WMK1kzFz3ZaWOSb8L
+      WVPl7ekYTqo0PI3NxEOaM5AgNst/tCI4wwsTMWe7K2zSJfx4nlveJLjNxs5Xl0XT
+      ThzNitcHwC17eYjkErdygZ5s5wRoYMfPGPoOMYPzGwKBgQDn450IG9lSq3Rkpi6G
+      uT8fSmofJGZbAydvR9aSLC3gsWUutfyJFdmPnsXdl2FTsvFXslQtu8vG28XzRc06
+      Qbx+P3RG0BKhfCSsKoANypdo/r/89JXdZC6GtsFMF5jGjHadkGArXt7Fr0+BKXKe
+      XPNUl43X3SA+vDMjtagkY7SwCwKBgQDjrC6NA73g13tWa3I5VkTDmS0sV5VMRg53
+      tMqqdwjxVkyAY3u8Qjof63ifH0sydj9OA74G7NRKNd+nDN58kq/eDA1oigwlnFBK
+      SfgkGL6dAAAhTNohiLDs+lUlU72UCBgyUokLhV5Ezk8hoj7VTGIETbM+klXp0EBG
+      Inww0HZExwKBgQDN4CZF0bvTiseOqH/8OrGRDVdEiOObACTdxpD5O+ILcFPd8dLg
+      vpZmzVbskn7leaSN8JSN+gJEblDD2IAJrd001Q9d41P3LSm99Qm1tN1SaYJ4iYoY
+      gd5Q2iapcPXBqWmSIGFRgCwWpLvYd7z8XpfmzZswQHFlYV+h36EFlcQQ2wKBgQCc
+      iVIoWp4+7Wk77fxHN+1nnvXUOxPHsZNY8tE1i0p2xKMs0znMIqzcLYZtwZJuS6cS
+      +Le7AzKjI492x/5hIGoS/a5qZiAb6/G4YkteZjUItWthefmwfM9I4IWSeJUsJrSc
+      ROs9JKHAJSl7MpaJCU+LLfFD4FF5xVmr3yIMXggzGQKBgQCA6vAXa+K+qkrr6byu
+      /+ZiIn8bugffPzgIAwNU2ue1Kb89mAQqwNSOh8f6YFeP4CkPmPDXaYXg6tmT6Iuk
+      EunExyVtD0Hke9U6YXKqPlxSSN+MsnsF9dgp2rs5KAOrKHeCH9+fzmtTVgGW2kQ0
+      hJIUe+RMX7TURKEhM27GPNMUPg==
+      -----END PRIVATE KEY-----
+snis:
+  - id: f9e8d7c6-b5a4-3210-fedc-ba9876543210
+    name: conexao-solidaria.local
+    certificate:
+      id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+
+consumers:
+  - username: conexao-solidaria-client
+    jwt_secrets:
+      - key: conexao-solidaria
+        secret: 8594df0eb5ecb4c96f8824462cc7d2e1885c138908f2f7b4357af54b72ab2ed6
+        algorithm: HS256
+
+services:
+  - name: usuarios-service
+    url: http://usuarios-api-service.applications.svc.cluster.local:80
+    routes:
+      - name: obter-usuario-route
+        paths:
+          - /api/usuario
+        strip_path: false
+        protocols: [https]
+        plugins:
+          - name: jwt
+            config:
+              header_names: [authorization]
+              claims_to_verify: [exp]
+        
+  - name: auth-service
+    url: http://usuarios-api-service.applications.svc.cluster.local:80
+    routes:
+      - name: auth-signin-route
+        paths:
+          - /api/auth/signin
+        strip_path: false
+        protocols: [https]
+      - name: auth-signup-route
+        paths:
+          - /api/auth/signup
+        strip_path: false
+        protocols: [https]
