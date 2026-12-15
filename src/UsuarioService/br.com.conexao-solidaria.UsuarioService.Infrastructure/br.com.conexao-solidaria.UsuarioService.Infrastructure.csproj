@@ -12,6 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.15" />
       <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
@@ -22,6 +23,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\br.com.conexao-solidaria.UsuarioService.Application\br.com.conexao-solidaria.UsuarioService.Application.csproj" />
       <ProjectReference Include="..\br.com.conexao-solidaria.UsuarioService.Domain\br.com.conexao-solidaria.UsuarioService.Domain.csproj" />
     </ItemGroup>
 

@@ -34,7 +34,7 @@ public class UsuarioConfiguration : IEntityTypeConfiguration<Usuario>
                 .HasMaxLength(254)
                 .HasColumnName("EMAIL");
         });
-        builder.Property(u => u.StatusContaUsuario)
+        builder.Property(u => u.Status)
             .HasConversion<string>()
             .HasColumnName("STATUS_CONTA_USUARIO")
             .IsRequired();

@@ -1,4 +1,4 @@
-﻿using br.com.conexao_solidaria.UsuarioService.Domain.Common;
+using br.com.conexao_solidaria.UsuarioService.Domain.Common;
 
 namespace br.com.conexao_solidaria.UsuarioService.Domain.ValueObjects
 {
@@ -26,7 +26,7 @@ namespace br.com.conexao_solidaria.UsuarioService.Domain.ValueObjects
             if (numero.Length != TAMANHO_CPF)
                 erros.Add(new Erro("", "CPF com tamanho inválido."));
 
-           if(!DigitosVerificadoresValidos(numero))
+            if (!erros.Any() && !DigitosVerificadoresValidos(numero))
                 erros.Add(new Erro("", "Número de CPF inválido."));
 
             if (erros.Any())

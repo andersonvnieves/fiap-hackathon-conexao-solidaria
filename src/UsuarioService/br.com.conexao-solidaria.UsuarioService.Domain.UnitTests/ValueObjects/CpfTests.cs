@@ -74,11 +74,14 @@ namespace br.com.conexao_solidaria.UsuarioService.Domain.UnitTests.ValueObjects
             Assert.Contains(resultado.Erros, e => e.Mensagem == "CPF com tamanho inválido.");
         }
 
-        [Fact]
-        public void Criar_QuandoCpfTemMenosDe11Digitos_DeveRetornarFalha()
+        [Theory]
+        [InlineData("1")]
+        [InlineData("123")]
+        [InlineData("1234567890")]
+        public void Criar_QuandoCpfTemMenosDe11Digitos_DeveRetornarFalha(string numeroCurto)
         {
             // Arrange
-            var numero = "1234567890";
+            var numero = numeroCurto;
 
             // Act
             var resultado = Cpf.Criar(numero);

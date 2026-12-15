@@ -1,11 +1,15 @@
 using System.Security.Claims;
 using System.Text;
-using br.com.conexao_solidaria.UsuarioService.Application.Auth;
+using br.com.conexao_solidaria.UsuarioService.Application.Abstractions;
+using br.com.conexao_solidaria.UsuarioService.Application.ApplicationService;
+using br.com.conexao_solidaria.UsuarioService.Application.ApplicationServices;
+using br.com.conexao_solidaria.UsuarioService.Application.DTOs;
 using br.com.conexao_solidaria.UsuarioService.Domain.Repositories;
+using br.com.conexao_solidaria.UsuarioService.Infrastructure;
 using br.com.conexao_solidaria.UsuarioService.Infrastructure.Persistence;
 using br.com.conexao_solidaria.UsuarioService.Infrastructure.Persistence.Repositories;
+using br.com.conexao_solidaria.UsuarioService.Infrastructure.Services;
 using br.com.conexao_solidaria.UsuarioService.WebAPI.Middlewares;
-using br.com.conexao_solidaria.UsuarioService.WebAPI.Settings;
 using br.com.conexao_solidaria.UsuarioService.WebAPI.SetUp;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -29,13 +33,18 @@ builder.Services.Configure<JwtTokenSettings>(builder.Configuration.GetSection("J
 
 // Add services to the container.
 builder.Services.AddDbContext<UsuarioDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
-// Repositories
+// Repositories & Persistence
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // ApplicationServices
+builder.Services.AddScoped<IIdentityService, IdentityService>();
+builder.Services.AddScoped<ITokenService, JwtTokenService>();
+
 builder.Services.AddScoped<AuthApplicationService>();
+builder.Services.AddScoped<UsuarioApplicationService>();
 
 // Identity
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(option =>
@@ -64,7 +73,7 @@ builder.Services.AddAuthentication(options =>
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            
+
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
@@ -82,7 +91,7 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 // Migrations and Seeds
-await app.InicializarBancoDeDadosAsync(); 
+await app.InicializarBancoDeDadosAsync();
 
 // Middlewares
 app.UseRequestLoggingMiddleware();
@@ -106,8 +115,11 @@ auth.MapPost("/signup", async (
     var resultado = await service.SignUpAsync(request, ct);
 
     return resultado.EhSucesso
-        ? Results.Created("", resultado.Valor)
-        : Results.Ok(resultado.Erros);
+         ? Results.CreatedAtRoute(
+             routeName: "ObterUsuarioPorId",
+             routeValues: new { id = resultado.Valor.Id },
+             value: resultado.Valor)
+         : Results.BadRequest(resultado);
 });
 
 auth.MapPost("/signin", async (
@@ -119,9 +131,21 @@ auth.MapPost("/signin", async (
 
     return resultado.EhSucesso
         ? Results.Ok(resultado.Valor)
-        : Results.Ok(resultado.Erros);
+        : Results.BadRequest(resultado);
 });
 
-app.Run();
+var user = app.MapGroup("/usuario").WithTags("Usuario");
 
-//TODO: Criar UseCases para Usuario, trocar,senha, mudar detalhes do perfil e tals.
+user.MapGet("/{id}", async (
+    UsuarioApplicationService service,
+    [FromRoute] string id,
+    CancellationToken ct) =>
+{
+    var resultado = await service.ObterUsuarioPorId(id, ct);
+
+    return resultado.EhSucesso
+        ? Results.Ok(resultado.Valor)
+        : Results.BadRequest(resultado);
+}).WithName("ObterUsuarioPorId");
+
+app.Run();

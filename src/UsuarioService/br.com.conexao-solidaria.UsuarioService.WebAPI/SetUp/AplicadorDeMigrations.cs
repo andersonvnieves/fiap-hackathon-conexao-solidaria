@@ -1,4 +1,6 @@
+using br.com.conexao_solidaria.UsuarioService.Domain.Enums;
 using br.com.conexao_solidaria.UsuarioService.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace br.com.conexao_solidaria.UsuarioService.WebAPI.SetUp;
@@ -23,7 +25,15 @@ public static class AplicadorDeMigrations
                 }
 
                 logger.LogInformation("Migrations aplicadas com sucesso.");
-                //TODO: Fazer Seed das Roles
+                logger.LogInformation("Iniciando SeedRoles...");
+                using (var scope = app.Services.CreateScope())
+                {
+                    var services = scope.ServiceProvider;
+                    var configuration = services.GetRequiredService<IConfiguration>();
+                    await SeedRoles(services, configuration);                    
+                }
+                logger.LogInformation("SeedRoles aplicado com sucesso.");
+
                 break;
             }
             catch (Exception ex)
@@ -37,6 +47,17 @@ public static class AplicadorDeMigrations
                 logger.LogWarning(ex, "Falha ao conectar no servidor SQL. Tentando novamente em {Seconds} segundos.", delay.TotalSeconds);
                 await Task.Delay(delay);
             }
+        }
+    }
+
+    private static async Task SeedRoles(IServiceProvider services, IConfiguration configuration)
+    {
+        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+        string[] roles = { PerfilContaUsuario.Gestor.ToString(), PerfilContaUsuario.Doador.ToString() };
+        foreach (var role in roles)
+        {
+            if (!await roleManager.RoleExistsAsync(role))
+                await roleManager.CreateAsync(new IdentityRole(role));
         }
     }
 }

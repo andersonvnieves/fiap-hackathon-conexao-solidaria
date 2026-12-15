@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
@@ -17,6 +17,11 @@
 
     <ItemGroup>
         <Using Include="Xunit"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\br.com.conexao-solidaria.UsuarioService.Application\br.com.conexao-solidaria.UsuarioService.Application.csproj"/>
+        <ProjectReference Include="..\br.com.conexao-solidaria.UsuarioService.Domain\br.com.conexao-solidaria.UsuarioService.Domain.csproj"/>
     </ItemGroup>
 
 </Project>
