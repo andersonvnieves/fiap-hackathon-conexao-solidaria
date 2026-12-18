@@ -104,3 +104,10 @@ kubectl apply -f infra\k8s\04-apps\usuarios-service-stack.yml
 
 - Desenho da arquitetura: [`docs/Arquitetura/ONG Esperança Solidária - Desenho da Arquitetura.drawio.png`](docs/Arquitetura/ONG%20Esperan%C3%A7a%20Solid%C3%A1ria%20-%20Desenho%20da%20Arquitetura.drawio.png)
 - Wireframes: [`docs/Wireframes/`](docs/Wireframes/)
+
+
+
+aws cloudformation create-stack \
+  --stack-name conexao-solidaria-ecr-stack \
+  --template-body file://infra/cloudformation/ecr-stack.yml \
+  --region sa-east-1

@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Template CloudFormation - ECR'
+
+Resources:
+  FiapConexaoSolidariaUsuarioService:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: 'fiap-conexao-solidaria-usuario-service'
+      ImageTagMutability: 'MUTABLE'
+      EncryptionConfiguration:
+        EncryptionType: 'AES256'
+      ImageScanningConfiguration:
+        ScanOnPush: true
+
+  FiapConexaoSolidariaCampanhaService:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: 'fiap-conexao-solidaria-campanha-service'
+      ImageTagMutability: 'MUTABLE'
+      EncryptionConfiguration:
+        EncryptionType: 'AES256'
+      ImageScanningConfiguration:
+        ScanOnPush: true
+
+  FiapConexaoSolidariaMaterializadorArrecadacaoService:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: 'fiap-conexao-solidaria-materializador-arrecadacao-service'
+      ImageTagMutability: 'MUTABLE'
+      EncryptionConfiguration:
+        EncryptionType: 'AES256'
+      ImageScanningConfiguration:
+        ScanOnPush: true
+
+  FiapConexaoSolidariaProcessadorDoacaoService:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: 'fiap-conexao-solidaria-processador-doacao-service'
+      ImageTagMutability: 'MUTABLE'
+      EncryptionConfiguration:
+        EncryptionType: 'AES256'
+      ImageScanningConfiguration:
+        ScanOnPush: true
+
+Outputs:
+  UsuarioServiceRepositoryUri:
+    Description: 'URI do repositório ECR do UsuarioService'
+    Value: !GetAtt FiapConexaoSolidariaUsuarioService.RepositoryUri
+    Export:
+      Name: 'UsuarioServiceRepositoryUri'
+  CampanhaServiceRepositoryUri:
+    Description: 'URI do repositório ECR do CampanhaService'
+    Value: !GetAtt FiapConexaoSolidariaCampanhaService.RepositoryUri
+    Export:
+      Name: 'CampanhaServiceRepositoryUri'
+  MaterializadorArrecadacaoServiceRepositoryUri:
+    Description: 'URI do repositório ECR do MaterializadorArrecadacaoService'
+    Value: !GetAtt FiapConexaoSolidariaMaterializadorArrecadacaoService.RepositoryUri
+    Export:
+      Name: 'MaterializadorArrecadacaoServiceRepositoryUri'
+  ProcessadorDoacaoServiceRepositoryUri:
+    Description: 'URI do repositório ECR do ProcessadorDoacaoService'
+    Value: !GetAtt FiapConexaoSolidariaProcessadorDoacaoService.RepositoryUri
+    Export:
+      Name: 'ProcessadorDoacaoServiceRepositoryUri'

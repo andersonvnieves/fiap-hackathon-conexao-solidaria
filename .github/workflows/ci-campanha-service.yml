@@ -1,0 +1,92 @@
+name: CI - CampanhaService - Build, Test & Push to AWS ECR
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "src/CampanhaService/**"
+      - ".github/workflows/ci-campanha-service.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "src/CampanhaService/**"
+      - ".github/workflows/ci-campanha-service.yml"
+
+env:
+  AWS_REGION: sa-east-1
+  ECR_REPOSITORY: fiap-conexao-solidaria-campanha-service
+  IMAGE_TAG: latest
+
+jobs:
+  build:
+    name: Build Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore Dependencies
+        run: dotnet restore src/CampanhaService/br.com.conexao-solidaria.CampanhaService.WebAPI.slnx
+
+      - name: Build solution
+        run: dotnet build src/CampanhaService/br.com.conexao-solidaria.CampanhaService.WebAPI.slnx --configuration Release --no-restore
+
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run Unit Tests
+        run: dotnet test src/CampanhaService/br.com.conexao-solidaria.CampanhaService.WebAPI.slnx --configuration Release --verbosity normal
+
+  push-to-ecr:
+    name: Build Docker Image & Push to AWS ECR
+    needs: [ build, test ]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build, tag, and push image to Amazon ECR
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPOSITORY: ${{ env.ECR_REPOSITORY }}
+          TAG: ${{ github.sha }}
+        run: |
+          docker build \
+            -f src/CampanhaService/Dockerfile \
+            -t $REGISTRY/$REPOSITORY:$TAG \
+            -t $REGISTRY/$REPOSITORY:$IMAGE_TAG \
+            ./src/CampanhaService
+          docker push $REGISTRY/$REPOSITORY:$TAG
+          docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
