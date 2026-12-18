@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-campanhas-secrets
+  namespace: databases
+type: Opaque
+stringData:
+  sql-password: "zoknaw-tesgoc-2gAkpi"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: db-campanhas-pvc
+  namespace: databases
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db-campanhas
+  namespace: databases
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: db-campanhas }
+  template:
+    metadata:
+      labels: { app: db-campanhas }
+    spec:
+      containers:
+        - name: sqlserver
+          image: mcr.microsoft.com/mssql/server:2025-latest
+          ports: [{ containerPort: 1433 }]
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: MSSQL_SA_PASSWORD
+              valueFrom: { secretKeyRef: { name: db-campanhas-secrets, key: sql-password } }
+            # Necessário para o CDC (Change Data Capture) funcionar com o Debezium
+            - name: MSSQL_AGENT_ENABLED
+              value: "true"
+          readinessProbe:
+            tcpSocket:
+              port: 1433
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          volumeMounts: [{ name: db-campanhassql-data, mountPath: /var/opt/mssql }]
+      volumes:
+        - name: db-campanhassql-data
+          persistentVolumeClaim: { claimName: db-campanhas-pvc }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db-campanhas-service
+  namespace: databases
+spec:
+  selector: { app: db-campanhas }
+  ports: [{ port: 1433, targetPort: 1433 }]

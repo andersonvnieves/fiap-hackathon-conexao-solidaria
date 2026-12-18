@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="br.com.conexao-solidaria.ProcessadorDoacaoService.Worker/br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj" />
+  <Folder Name="/src/">
+    <Project Path="br.com.conexao-solidaria.ProcessadorDoacaoService.Infrastructure/br.com.conexao-solidaria.ProcessadorDoacaoService.Infrastructure.csproj" />
+    <Project Path="br.com.conexao-solidaria.ProcessadorDoacaoService.Worker/br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj" />
+  </Folder>
 </Solution>

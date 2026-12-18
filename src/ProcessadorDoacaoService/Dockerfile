@@ -10,16 +10,16 @@ WORKDIR /app
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj", "."]
-RUN dotnet restore "./br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj"
+COPY [".", "."]
+RUN dotnet restore "./br.com.conexao-solidaria.ProcessadorDoacaoService.Worker/br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj"
 COPY . .
 WORKDIR "/src/."
-RUN dotnet build "./br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./br.com.conexao-solidaria.ProcessadorDoacaoService.Worker/br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # Esta fase é usada para publicar o projeto de serviço a ser copiado para a fase final
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./br.com.conexao-solidaria.ProcessadorDoacaoService.Worker/br.com.conexao-solidaria.ProcessadorDoacaoService.Worker.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # Esta fase é usada na produção ou quando executada no VS no modo normal (padrão quando não está usando a configuração de Depuração)
 FROM base AS final
