@@ -23,15 +23,18 @@ namespace br.com.conexao_solidaria.UsuarioService.Infrastructure.Services
         public async Task<string> GerarTokenAsync(Usuario usuario)
         {
             var identityUser = await _userManager.FindByIdAsync(usuario.IdentityId);
+            if (identityUser is null)
+                throw new ApplicationException("Usuário não encontrado no Identity.");
+
             var claims = new List<Claim>()
-        {
-            new(JwtRegisteredClaimNames.Sub, usuario.Id.ToString()),
-            new(JwtRegisteredClaimNames.Name, usuario.Nome.NomeCompelto),
-            new(JwtRegisteredClaimNames.Email, usuario.Email.Valor),
-        };
+            {
+                new(JwtRegisteredClaimNames.Sub, usuario.Id.ToString()),
+                new(JwtRegisteredClaimNames.Name, usuario.Nome.NomeCompelto),
+                new(JwtRegisteredClaimNames.Email, usuario.Email.Valor),
+            };
 
             var roles = await _userManager.GetRolesAsync(identityUser);
-            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
+            claims.AddRange(roles.Select(role => new Claim("role", role)));
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.Value.Key));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -39,7 +42,7 @@ namespace br.com.conexao_solidaria.UsuarioService.Infrastructure.Services
                 issuer: _settings.Value.Issuer,
                 audience: _settings.Value.Audience,
                 claims: claims,
-                expires: DateTime.Now.AddMinutes(_settings.Value.TokenTtlInMinutes),
+                expires: DateTime.UtcNow.AddMinutes(_settings.Value.TokenTtlInMinutes),
                 signingCredentials: creds);
 
             return new JwtSecurityTokenHandler().WriteToken(token);

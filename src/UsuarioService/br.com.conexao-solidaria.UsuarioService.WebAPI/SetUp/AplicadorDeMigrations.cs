@@ -53,7 +53,7 @@ public static class AplicadorDeMigrations
     private static async Task SeedRoles(IServiceProvider services, IConfiguration configuration)
     {
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        string[] roles = { PerfilContaUsuario.Gestor.ToString(), PerfilContaUsuario.Doador.ToString() };
+        var roles = Enum.GetNames<PerfilContaUsuario>();
         foreach (var role in roles)
         {
             if (!await roleManager.RoleExistsAsync(role))

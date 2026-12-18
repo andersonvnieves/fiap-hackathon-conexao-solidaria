@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using System.Text;
 using br.com.conexao_solidaria.UsuarioService.Application.Abstractions;
 using br.com.conexao_solidaria.UsuarioService.Application.ApplicationService;
@@ -11,6 +10,7 @@ using br.com.conexao_solidaria.UsuarioService.Infrastructure.Persistence.Reposit
 using br.com.conexao_solidaria.UsuarioService.Infrastructure.Services;
 using br.com.conexao_solidaria.UsuarioService.WebAPI.Middlewares;
 using br.com.conexao_solidaria.UsuarioService.WebAPI.SetUp;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -60,13 +60,19 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>(option =>
     .AddApiEndpoints();
 
 // Authentication
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+    throw new InvalidOperationException("Configuração 'Jwt:Key' não encontrada ou vazia.");
+
 builder.Services.AddAuthentication(options =>
     {
-        options.DefaultAuthenticateScheme = "Bearer";
-        options.DefaultChallengeScheme = "Bearer";
+        options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
     })
-    .AddJwtBearer("Bearer", options =>
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
     {
+        options.MapInboundClaims = false;
         options.TokenValidationParameters = new TokenValidationParameters()
         {
             ValidateIssuer = true,
@@ -76,9 +82,9 @@ builder.Services.AddAuthentication(options =>
 
             ValidIssuer = builder.Configuration["Jwt:Issuer"],
             ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])),
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
             NameClaimType = JwtRegisteredClaimNames.Name,
-            RoleClaimType = ClaimTypes.Role
+            RoleClaimType = "role"
         };
     });
 
@@ -104,6 +110,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 var auth = app.MapGroup("/auth").WithTags("Auth");
 

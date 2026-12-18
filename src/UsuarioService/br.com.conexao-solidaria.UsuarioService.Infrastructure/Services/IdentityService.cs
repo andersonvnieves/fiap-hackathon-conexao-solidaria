@@ -1,7 +1,6 @@
 ﻿using br.com.conexao_solidaria.UsuarioService.Application.Abstractions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
-using System.Security.Claims;
 
 namespace br.com.conexao_solidaria.UsuarioService.Infrastructure.Services
 {
@@ -32,6 +31,13 @@ namespace br.com.conexao_solidaria.UsuarioService.Infrastructure.Services
                 throw new ApplicationException($"Erro ao criar usuário: {erros}");
             }
 
+            var roleResult = await _userManager.AddToRoleAsync(identityUser, role);
+            if (!roleResult.Succeeded)
+            {
+                var erros = string.Join(", ", roleResult.Errors.Select(e => e.Description));
+                throw new ApplicationException($"Erro ao atribuir role ao usuário: {erros}");
+            }
+
             return identityUser.Id;
         }
 
@@ -55,7 +61,7 @@ namespace br.com.conexao_solidaria.UsuarioService.Infrastructure.Services
 
         public IEnumerable<string> ObterRolesDeUsuarioAutenticadoAsync()
         {
-            return _httpContextAccessor.HttpContext?.User?.FindAll(ClaimTypes.Role).Select(x => x.Value) ?? [];
+            return _httpContextAccessor.HttpContext?.User?.FindAll("role").Select(x => x.Value) ?? [];
         }
 
         public async Task TrocarRoleDeUsuarioAsync(string identityUserId, string role)
@@ -79,7 +85,7 @@ namespace br.com.conexao_solidaria.UsuarioService.Infrastructure.Services
             if (!resultadoAdicionarRole.Succeeded)
             {
                 var errors = string.Join(", ", resultadoAdicionarRole.Errors.Select(e => e.Description));
-                throw new ApplicationException($"Erro ao criar roles: {errors}");
+                throw new ApplicationException($"Erro ao adicionar roles: {errors}");
             }
         }
     }

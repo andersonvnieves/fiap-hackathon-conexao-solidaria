@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="br.com.conexao-solidaria.CampanhaService.Domain/br.com.conexao-solidaria.CampanhaService.Domain.csproj" />
+    <Project Path="br.com.conexao_solidaria.CampanhaService.Application/br.com.conexao_solidaria.CampanhaService.Application.csproj" />
+    <Project Path="br.com.conexao_solidaria.CampanhaService.Infrastructure/br.com.conexao_solidaria.CampanhaService.Infrastructure.csproj" />
+    <Project Path="br.com.conexao_solidaria.CampanhaService.WebAPI/br.com.conexao_solidaria.CampanhaService.WebAPI.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="br.com.conexao-solidaria.CampanhaService.Domain.UnitTests/br.com.conexao-solidaria.CampanhaService.Domain.UnitTests.csproj" />
+    <Project Path="br.com.conexao_solidaria.CampanhaService.Application.UnitTests/br.com.conexao_solidaria.CampanhaService.Application.UnitTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Security.Claims;
 using System.Text.Json;
+using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace br.com.conexao_solidaria.UsuarioService.WebAPI.Middlewares;
 
@@ -33,6 +34,7 @@ public sealed class ErrorHandlingMiddleware(
                 context.TraceIdentifier;
 
             var userId =
+                context.User.FindFirstValue(JwtRegisteredClaimNames.Sub) ??
                 context.User.FindFirstValue(ClaimTypes.NameIdentifier) ??
                 context.User.Identity?.Name;
 
